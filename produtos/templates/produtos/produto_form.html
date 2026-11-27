@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Cadastrar Novo Produto{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 style="margin-bottom: 8px;">Cadastrar Novo Produto</h1>
+    <p style="margin-bottom: 20px; color: #475569;">
+        Preencha os dados abaixo para salvar o produto diretamente no banco de dados.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {{ field.errors }}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn">Salvar Produto</button>
+        <a href="{% url 'produto_list' %}" style="margin-left: 12px; color: #475569; text-decoration: none;">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

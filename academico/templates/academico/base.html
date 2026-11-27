@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema Acadêmico{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+        body { background: #f1f5f9; color: #1e293b; line-height: 1.6; }
+        header { background: #0f172a; color: #fff; padding: 18px 0; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        nav a { color: #e2e8f0; text-decoration: none; font-weight: 600; margin-left: 18px; }
+        nav a:hover { color: #38bdf8; }
+        main { padding: 30px 0; }
+        .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background: #e2e8f0; font-weight: 700; }
+        .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin: 2px 4px 2px 0; }
+        .btn { display: inline-block; background: #0284c7; color: #fff; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-right: 8px; }
+        .btn:hover { background: #0369a1; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <strong>Gestão Acadêmica — Django</strong>
+                <div>
+                    <a href="{% url 'home' %}">Início</a>
+                    <a href="{% url 'lista_alunos' %}">Alunos</a>
+                    <a href="{% url 'lista_cursos' %}">Cursos</a>
+                    <a href="/admin/" target="_blank">Django Admin</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

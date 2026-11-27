@@ -1,0 +1,18 @@
+{% extends "academico/base.html" %}
+{% block title %}Início — Sistema Acadêmico{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Sistema de Cadastro de Alunos e Cursos</h1>
+    <p style="margin: 10px 0 20px; color: #475569;">
+        Gerencie cadastros e matrículas pelo Django Admin e consulte os dados em tempo real nas páginas públicas.
+    </p>
+    <p style="margin-bottom: 20px;">
+        <strong>Alunos cadastrados:</strong> {{ total_alunos }} &nbsp;|&nbsp;
+        <strong>Cursos disponíveis:</strong> {{ total_cursos }}
+    </p>
+    <a class="btn" href="{% url 'lista_alunos' %}">Ver Alunos</a>
+    <a class="btn" href="{% url 'lista_cursos' %}">Ver Cursos</a>
+    <a class="btn" href="/admin/" style="background: #334155;">Acessar Django Admin</a>
+</div>
+{% endblock %}

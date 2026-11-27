@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Produtos Cadastrados{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <h1>Produtos Cadastrados</h1>
+    <a class="btn" href="{% url 'produto_new' %}">+ Novo Produto</a>
+</div>
+
+{% if produtos %}
+<div class="card" style="padding: 0; overflow: hidden;">
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Preço</th>
+                <th>Validade</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for produto in produtos %}
+            <tr>
+                <td><strong>{{ produto.nome }}</strong></td>
+                <td>{{ produto.descricao }}</td>
+                <td>R$ {{ produto.preco }}</td>
+                <td>{{ produto.validade|date:"d/m/Y" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="card">
+    <p>Nenhum produto cadastrado ainda. Clique em <strong>+ Novo Produto</strong> para registrar o primeiro item.</p>
+</div>
+{% endif %}
+{% endblock %}

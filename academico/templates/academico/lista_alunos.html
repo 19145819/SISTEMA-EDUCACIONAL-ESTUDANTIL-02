@@ -1,0 +1,41 @@
+{% extends "academico/base.html" %}
+{% block title %}Alunos Cadastrados{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 16px;">Alunos Cadastrados</h1>
+
+{% if alunos %}
+<div class="card" style="padding: 0;">
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Sobrenome</th>
+                <th>E-mail</th>
+                <th>Cursos Matriculados</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aluno in alunos %}
+            <tr>
+                <td>{{ aluno.nome }}</td>
+                <td>{{ aluno.sobrenome }}</td>
+                <td>{{ aluno.email }}</td>
+                <td>
+                    {% for curso in aluno.cursos.all %}
+                        <span class="badge">{{ curso.titulo }}</span>
+                    {% empty %}
+                        <span style="color: #64748b;">Sem matrícula ativa</span>
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="card">
+    <p>Nenhum aluno cadastrado ainda. Acesse o <a href="/admin/">Django Admin</a> para adicionar registros.</p>
+</div>
+{% endif %}
+{% endblock %}
